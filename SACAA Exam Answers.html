@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SACAA Restricted Radio 2026</title>
+<style>
+body{margin:0;padding:0;background:#f2f2f0;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;font-size:15px;color:#111;-webkit-text-size-adjust:100%;}
+*{box-sizing:border-box;}
+.wrap{max-width:720px;margin:0 auto;padding:0 12px 80px;}
+.hdr{background:#1a4fa0;color:#fff;padding:20px 16px 16px;margin:0 -12px 14px;text-align:center;}
+.hdr .sub{font-size:10px;letter-spacing:2px;text-transform:uppercase;opacity:.75;margin-bottom:5px;}
+.hdr h1{font-size:20px;font-weight:700;margin-bottom:3px;line-height:1.25;}
+.hdr p{font-size:12px;opacity:.8;}
+.warn{background:#fefce8;border:1px solid #fde047;border-radius:6px;padding:10px 12px;margin-bottom:12px;font-size:12.5px;color:#713f12;line-height:1.55;}
+.warn b{display:block;margin-bottom:2px;text-transform:uppercase;font-size:11px;letter-spacing:.5px;}
+.prog-row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;gap:8px;margin-bottom:12px;}
+.prog-track{-webkit-flex:1;flex:1;height:7px;background:#ccc;border-radius:6px;overflow:hidden;}
+.prog-fill{height:100%;background:#1a4fa0;border-radius:6px;width:0%;-webkit-transition:width .4s;transition:width .4s;}
+.prog-lbl{font-size:11px;color:#666;white-space:nowrap;font-weight:600;}
+.jmp{display:block;width:100%;text-align:center;padding:11px;background:#fff;border:2px solid #1a4fa0;border-radius:6px;color:#1a4fa0;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:12px;-webkit-appearance:none;appearance:none;}
+.sec{background:#1a4fa0;color:#fff;font-weight:700;font-size:13px;padding:8px 12px;margin:18px 0 9px;border-radius:5px;}
+.sec span{font-size:10px;font-weight:400;opacity:.8;margin-left:6px;}
+/* CARDS */
+.card{background:#fff;border:1px solid #d0d0ce;border-radius:6px;margin-bottom:10px;overflow:hidden;}
+.card-hdr{padding:12px 12px 7px;display:-webkit-flex;display:flex;gap:8px;-webkit-align-items:flex-start;align-items:flex-start;}
+.qnum{background:#1a4fa0;color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:3px;white-space:nowrap;margin-top:2px;-webkit-flex-shrink:0;flex-shrink:0;letter-spacing:.5px;}
+.qtxt{font-size:14px;font-weight:600;line-height:1.5;}
+.badge-fail{background:#fee2e2;color:#991b1b;font-size:10px;font-weight:700;padding:1px 6px;border-radius:3px;white-space:nowrap;margin-top:3px;-webkit-flex-shrink:0;flex-shrink:0;}
+/* OPTIONS */
+.opts{padding:0 12px 8px;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;gap:5px;}
+.opt{padding:9px 10px;border-radius:4px;border:1.5px solid #d0d0ce;font-size:14px;background:#fafafa;cursor:pointer;display:-webkit-flex;display:flex;gap:7px;-webkit-align-items:flex-start;align-items:flex-start;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;}
+.ol{font-weight:700;color:#1a4fa0;-webkit-flex-shrink:0;flex-shrink:0;font-size:13px;}
+.opt.sel{border-color:#1a4fa0;background:#e8edf8;}
+.opt.sel .ol{color:#1a4fa0;}
+.opt.ok{border-color:#166534;background:#dcfce7;}
+.opt.ok .ol,.opt.ok .ot{color:#166534;font-weight:600;}
+.opt.bad{border-color:#991b1b;background:#fee2e2;text-decoration:line-through;}
+.opt.bad .ol,.opt.bad .ot{color:#991b1b;}
+.opt.dim{opacity:.38;}
+.opt.off{pointer-events:none;cursor:default;}
+/* REVEAL ROW */
+.rev-row{padding:2px 12px 11px;display:-webkit-flex;display:flex;gap:8px;-webkit-align-items:center;align-items:center;}
+.rev-btn{padding:9px 14px;background:#1a4fa0;border:none;border-radius:4px;color:#fff;font-size:13px;font-weight:700;cursor:pointer;-webkit-appearance:none;appearance:none;}
+.rev-btn:disabled{background:#ccc;color:#888;cursor:not-allowed;}
+.rev-btn.done{background:#6b7280;}
+.hint{font-size:11.5px;color:#888;font-style:italic;}
+/* CALLOUT */
+.callout{display:none;margin:0 12px 0;padding:7px 10px;font-size:13px;font-weight:600;border-radius:4px 4px 0 0;}
+.callout.show{display:block;}
+.callout.right{background:#dcfce7;color:#166534;border:1px solid #86efac;border-bottom:none;}
+.callout.wrong{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;border-bottom:none;}
+/* EXPLANATION */
+.exp{display:none;margin:0 12px 12px;border:1px solid #d0d0ce;border-radius:0 0 4px 4px;overflow:hidden;font-size:13px;}
+.exp.show{display:block;}
+.exp-ok{background:#dcfce7;padding:9px 11px;display:-webkit-flex;display:flex;gap:7px;border-bottom:1px solid #86efac;}
+.ck{color:#166534;font-size:14px;-webkit-flex-shrink:0;flex-shrink:0;margin-top:1px;}
+.ck-lbl{font-weight:700;color:#166534;font-size:12px;margin-bottom:2px;}
+.ck-body{color:#14532d;line-height:1.6;font-size:13px;}
+.exp-why{padding:9px 11px;background:#fff;border-bottom:1px solid #d0d0ce;}
+.why-lbl{font-weight:700;font-size:10.5px;text-transform:uppercase;letter-spacing:.8px;color:#1a4fa0;margin-bottom:4px;}
+.exp-wr{padding:9px 11px;background:#f9fafb;}
+.wr-lbl{font-weight:700;font-size:10.5px;text-transform:uppercase;letter-spacing:.8px;color:#991b1b;margin-bottom:5px;}
+.wr-row{display:-webkit-flex;display:flex;gap:6px;margin-bottom:5px;font-size:12.5px;line-height:1.5;}
+.wr-row:last-child{margin-bottom:0;}
+.wrl{font-weight:700;color:#991b1b;-webkit-flex-shrink:0;flex-shrink:0;}
+.wrt{color:#555;}
+/* SA */
+.sa-ans{display:none;padding:11px 12px;border-top:1px solid #d0d0ce;background:#fafafa;font-size:13px;line-height:1.7;}
+.sa-ans.show{display:block;}
+.ans-lbl{font-weight:700;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#1a4fa0;margin-bottom:7px;}
+.sa-ans table{width:100%;border-collapse:collapse;margin-top:6px;font-size:12.5px;}
+.sa-ans th{text-align:left;padding:4px 7px;border-bottom:2px solid #d0d0ce;font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:#666;}
+.sa-ans td{padding:5px 7px;border-bottom:1px solid #eee;vertical-align:top;}
+.sa-ans tr:last-child td{border-bottom:none;}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:7px;}
+.pi{background:#e8edf8;border-radius:3px;padding:4px 7px;font-size:12px;}
+.pi span{font-weight:700;color:#1a4fa0;}
+hr.dv{border:none;border-top:2px solid #d0d0ce;margin:22px 0;}
+/* MOCK */
+.mock-wrap{background:#fff;border:1px solid #d0d0ce;border-radius:6px;overflow:hidden;}
+.mock-hdr{background:#1a4fa0;color:#fff;padding:13px 15px;}
+.mock-hdr h2{font-size:16px;font-weight:700;margin-bottom:2px;}
+.mock-hdr p{font-size:12px;opacity:.85;}
+.mock-start{display:block;width:calc(100% - 26px);margin:13px;padding:12px;background:#1a4fa0;border:none;border-radius:4px;color:#fff;font-size:15px;font-weight:700;cursor:pointer;-webkit-appearance:none;appearance:none;text-align:center;}
+#mbody{display:none;padding:13px;}
+.mprog-track{height:5px;background:#ccc;border-radius:4px;overflow:hidden;margin-bottom:12px;}
+.mprog-fill{height:100%;background:#1a4fa0;-webkit-transition:width .3s;transition:width .3s;}
+.mq{background:#fafafa;border:1px solid #d0d0ce;border-radius:4px;margin-bottom:11px;overflow:hidden;}
+.mq-hdr{padding:11px 11px 6px;display:-webkit-flex;display:flex;gap:8px;-webkit-align-items:flex-start;align-items:flex-start;}
+.mq-txt{font-size:14px;font-weight:600;line-height:1.5;}
+.mopts{padding:0 11px 11px;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;gap:5px;}
+.mo{padding:8px 10px;border-radius:4px;border:1.5px solid #d0d0ce;font-size:13.5px;background:#fff;cursor:pointer;display:-webkit-flex;display:flex;gap:7px;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;}
+.mo .ol{font-weight:700;color:#888;-webkit-flex-shrink:0;flex-shrink:0;font-size:12.5px;}
+.mo.sel{border-color:#1a4fa0;background:#e8edf8;}
+.mo.sel .ol{color:#1a4fa0;}
+.mo.mok{border-color:#166534;background:#dcfce7;pointer-events:none;}
+.mo.mok .ol{color:#166534;}
+.mo.mbad{border-color:#991b1b;background:#fee2e2;text-decoration:line-through;opacity:.8;pointer-events:none;}
+.mo.mbad .ol{color:#991b1b;}
+.mo.off{pointer-events:none;cursor:default;}
+.msub{width:100%;padding:12px;background:#166534;border:none;border-radius:4px;color:#fff;font-size:15px;font-weight:700;cursor:pointer;margin-top:3px;-webkit-appearance:none;appearance:none;}
+.msub:disabled{background:#ccc;color:#888;cursor:not-allowed;}
+/* RESULT */
+#mresult{display:none;padding:16px 14px 20px;}
+.rh{text-align:center;padding:20px 14px;border-radius:5px;margin-bottom:16px;}
+.rh.pass{background:#dcfce7;border:1px solid #86efac;}
+.rh.fail{background:#fee2e2;border:1px solid #fca5a5;}
+.rpct{font-size:56px;font-weight:700;line-height:1;}
+.rh.pass .rpct{color:#166534;}
+.rh.fail .rpct{color:#991b1b;}
+.rverd{font-size:18px;font-weight:700;margin:5px 0 3px;}
+.rdet{font-size:13px;color:#666;}
+.bd-hdr{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#666;margin-bottom:8px;}
+.ri{padding:8px 0;border-bottom:1px solid #eee;font-size:12.5px;display:-webkit-flex;display:flex;gap:8px;}
+.ri:last-child{border-bottom:none;}
+.ri-ic{font-size:13px;-webkit-flex-shrink:0;flex-shrink:0;margin-top:1px;}
+.ri-b{-webkit-flex:1;flex:1;}
+.ri-q{color:#666;font-size:11.5px;margin-bottom:1px;}
+.ri-ch{color:#991b1b;}
+.ri-ok{color:#166534;font-weight:600;}
+.retry{width:100%;padding:12px;background:#1a4fa0;border:none;border-radius:4px;color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:14px;-webkit-appearance:none;appearance:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hdr">
+  <div class="sub">SACAA · 990-Restricted Radio · 2026</div>
+  <h1>Restricted Radio Study Guide</h1>
+  <p>Tap an answer → Reveal → See your result with full explanation</p>
+</div>
+
+<div class="warn">
+  <b>📋 Based on your actual exam result — 19 March 2026, Prowings Training</b>
+  Your exam had 25 questions across these exact topics. Questions marked <span style="background:#fee2e2;color:#991b1b;font-size:10px;font-weight:700;padding:1px 5px;border-radius:3px;">FAILED TOPIC</span> are ones you scored 0% on. Study those hardest. Topics and question count match the SACAA 990-Restricted Radio drone exam syllabus exactly.
+</div>
+
+<div class="prog-row">
+  <div class="prog-track"><div class="prog-fill" id="pg"></div></div>
+  <div class="prog-lbl" id="pl">0 / 25 answered</div>
+</div>
+
+<button class="jmp" onclick="document.getElementById('mockA').scrollIntoView({behavior:'smooth'})">↓ Jump to Mock Exam (25 Questions)</button>
+
+<div class="sec">Section A — Multiple Choice <span>25 questions matching your exact SACAA exam topics</span></div>
+<div id="mc"></div>
+
+<hr class="dv">
+<div class="sec">Section B — Short Answer Reference <span>Key topics for written/oral component</span></div>
+<div id="sa"></div>
+
+<hr class="dv">
+<div class="sec" id="mockA">Mock Exam</div>
+<div class="mock-wrap">
+  <div class="mock-hdr">
+    <h2>Mock Exam — 25 Questions</h2>
+    <p>Matches your actual SACAA exam structure. Pass mark: 75% (19/25 correct)</p>
+  </div>
+  <button class="mock-start" id="mstrt" onclick="startMock()">Start Mock Exam</button>
+  <div id="mbody">
+    <div class="mprog-track"><div class="mprog-fill" id="mpg"></div></div>
+    <div id="mqs"></div>
+    <button class="msub" id="msub" onclick="submitMock()" disabled>Submit Exam (0 / 25 answered)</button>
+  </div>
+  <div id="mresult">
+    <div class="rh" id="rh">
+      <div class="rpct" id="rpct"></div>
+      <div class="rverd" id="rverd"></div>
+      <div class="rdet" id="rdet"></div>
+    </div>
+    <div class="bd-hdr">Question Breakdown</div>
+    <div id="ritems"></div>
+    <button class="retry" onclick="retryMock()">↺ Retry Mock Exam</button>
+  </div>
+</div>
+
+</div>
+<script>
+// =====================================================================
+// QUESTIONS — mapped to your exact SACAA exam topic breakdown
+// Topics you scored 0% on are marked failed:true
+// =====================================================================
+var Q=[
+// TOPIC 1.1 Definitions — YOU SCORED 0% — FAILED
+{topic:"1.1 Definitions",failed:true,
+q:"What is the correct definition of an 'ATSU' (Air Traffic Services Unit)?",
+opts:["A unit that only controls aircraft in controlled airspace","Any unit responsible for providing air traffic services including ATC, AFIS and FIS","A unit based only at international airports","A unit that only issues weather information to pilots"],
+ans:1,
+why:"An ATSU (Air Traffic Services Unit) is ANY unit that provides air traffic services — this includes full ATC (Air Traffic Control), AFIS (Aerodrome Flight Information Service) at smaller aerodromes, and FIS (Flight Information Service) for en-route information. It is an umbrella term for all service providers.",
+wrong:[["Any unit controlling only controlled airspace","Too narrow — ATSU covers uncontrolled airspace services (AFIS, FIS) as well."],["Only at international airports","Incorrect — ATSUs exist at small domestic aerodromes and in en-route airspace."],["Only issues weather information","Weather information is one of many services — ATC provides separation, sequencing, and emergency services too."]]},
+
+// TOPIC 1.2 ICAO Classification — YOU SCORED 0% — FAILED
+{topic:"1.2 ICAO Airspace Classification",failed:true,
+q:"In which ICAO airspace class is ATC clearance NOT required to enter, but a radio call is mandatory?",
+opts:["Class A","Class B","Class D","Class E"],
+ans:3,
+why:"Class E is controlled airspace for IFR flights (which require clearance), but VFR flights may enter Class E without an ATC clearance — however, a radio call is required. This is distinct from Class G (uncontrolled) where radio is not mandatory. Class E is partially controlled.",
+wrong:[["Class A","Class A is controlled airspace where ALL flights must be on IFR clearance — radio AND clearance required."],["Class B","Class B requires ATC clearance for ALL flights (IFR and VFR)."],["Class D","Class D requires ATC clearance AND two-way radio for all aircraft."]]},
+
+// TOPIC 1.3 Airspace Structure — YOU SCORED 100%
+{topic:"1.3 Airspace Structure",failed:false,
+q:"South African airspace is divided into how many FIRs (Flight Information Regions), and what are they called?",
+opts:["1 FIR — Johannesburg FIR","2 FIRs — Johannesburg FIR and Cape Town FIR","3 FIRs — Johannesburg, Cape Town and Durban FIR","4 FIRs — one per major city"],
+ans:1,
+why:"South Africa has exactly 2 FIRs: the Johannesburg FIR (covering the northern and eastern parts of the country) and the Cape Town FIR (covering the southern and western parts). This is published in the AIP and is a fundamental fact for any South African pilot.",
+wrong:[["1 FIR","South Africa has 2 FIRs, not 1."],["3 FIRs","Durban does not have its own FIR — it falls within the Johannesburg FIR."],["4 FIRs","Incorrect — South Africa has 2 FIRs only."]]},
+
+// TOPIC 1.4 Uncontrolled Airspace — YOU SCORED 0% — FAILED
+{topic:"1.4 Uncontrolled Airspace",failed:true,
+q:"Does a drone crop sprayer require a radio while operating in the Heilbron area (uncontrolled airspace)?",
+opts:["Yes, all aircraft are legally required to carry a radio at all times","No, because Heilbron is outside controlled airspace and a radio is not legally mandatory there","Yes, because Heilbron is inside controlled airspace","No, because drones never need radios"],
+ans:1,
+why:"Heilbron is in Class G (uncontrolled) airspace. In South African uncontrolled airspace, carriage of a radio is NOT a legal requirement. This is directly relevant to agricultural drone spraying — most operations occur in rural/uncontrolled airspace. However, a radio is strongly recommended for safety, especially near other traffic.",
+wrong:[["All aircraft always require radio","Incorrect — radio is only legally mandatory when operating in controlled airspace or as otherwise specified."],["Heilbron is in controlled airspace","False — Heilbron is in uncontrolled (Class G) airspace."],["Drones never need radios","Incorrect — when operating near controlled airspace or aerodromes, radio communication IS required."]]},
+
+// TOPIC 1.5 Recognition of Airspace Types — YOU SCORED 100%
+{topic:"1.5 Recognition of Airspace Types",failed:false,
+q:"Which of the following groups contains ONLY controlled airspace types?",
+opts:["ATA, ADR, ADA, TMA","UTA, CTR, ATZ, ATA","TMA, ATZ, CTR, AWY","FAP, ATA, FAR, FAD"],
+ans:2,
+why:"TMA (Terminal Manoeuvring Area), ATZ (Aerodrome Traffic Zone), CTR (Control Zone) and AWY (Airway) are ALL forms of controlled airspace in South Africa. ATC clearance is required before entry into any of these areas.",
+wrong:[["ATA, ADR, ADA, TMA","ADA (Advisory Area) and ADR (Advisory Route) are advisory, not controlled."],["UTA, CTR, ATZ, ATA","UTA (Upper Traffic Area) is advisory/information airspace — not controlled."],["FAP, ATA, FAR, FAD","All advisory/information airspace designators — not controlled airspace."]]},
+
+// TOPIC 1.6 Air Traffic Services — YOU SCORED 0% — FAILED
+{topic:"1.6 Air Traffic Services",failed:true,
+q:"What are the THREE types of Air Traffic Services provided in South Africa?",
+opts:["Radar Control, Procedural Control and Information Service","Air Traffic Control, Flight Information Service and Alerting Service","ATC, AFIS and ATIS","Approach Control, Area Control and Aerodrome Control"],
+ans:1,
+why:"The three types of Air Traffic Services as defined by ICAO and used in South Africa are: (1) ATC — Air Traffic Control Service (separation and sequencing in controlled airspace, binding instructions), (2) FIS — Flight Information Service (advisory information in uncontrolled airspace, not binding), (3) Alerting Service (ALRS) — notifies SAR organisations when aircraft are in distress or overdue, provided in ALL airspace.",
+wrong:[["Radar, Procedural, Information","These are methods/types within ATC — not the three categories of Air Traffic Services."],["ATC, AFIS and ATIS","AFIS is a type of ATC facility, not a separate ATS category. ATIS is an information broadcast, not a service type."],["Approach, Area and Aerodrome","These are subdivisions within ATC — not the three categories of Air Traffic Services."]]},
+
+// TOPIC 2.1 Altimeter Definitions — YOU SCORED 100%
+{topic:"2.1 Altimeter Settings Definitions",failed:false,
+q:"Which altimeter setting causes the instrument to indicate HEIGHT above the aerodrome?",
+opts:["1013.2 hPa (Standard Pressure)","QNH","QFE","QNE"],
+ans:2,
+why:"QFE is set to the pressure at the aerodrome surface. With QFE set, the altimeter reads ZERO on the ground at that specific aerodrome and indicates HEIGHT (above the aerodrome) while airborne. Height is always measured above a specific ground reference point.",
+wrong:[["1013.2 hPa","Standard pressure gives FLIGHT LEVELS — not height above the aerodrome."],["QNH","QNH gives ALTITUDE above Mean Sea Level — not height above the aerodrome."],["QNE","QNE is not a setting — it is the VALUE the altimeter shows when 1013.2 hPa is set (your pressure altitude)."]]},
+
+// TOPIC 2.2 Semi-circular Rule — YOU SCORED 100%
+{topic:"2.2 Semi-Circular Rule",failed:false,
+q:"When flying above 3 000 ft AGL in South Africa, which direction requires an ODD flight level (e.g. FL055, FL075)?",
+opts:["Westbound — magnetic tracks 180° to 359°","Eastbound — magnetic tracks 000° to 179°","Either direction — pilot's choice","Only when in controlled airspace"],
+ans:1,
+why:"The South African semi-circular rule (applied above 3 000 ft AGL on MAGNETIC track): Eastbound (000°–179° magnetic) = ODD thousands (FL045, FL055, FL065, FL075 etc.). Westbound (180°–359° magnetic) = EVEN thousands (FL050, FL060, FL070, FL080 etc.). This ensures opposite-direction traffic fly at different levels.",
+wrong:[["Westbound","Westbound uses EVEN flight levels — not odd."],["Either direction — pilot's choice","Not correct — the rule is mandatory and direction-specific."],["Only in controlled airspace","The semi-circular rule applies above 3 000 ft AGL in ALL airspace, not just controlled."]]},
+
+// TOPIC 2.3 Practical Altimetry — YOU SCORED 100% (2 marks)
+{topic:"2.3 Practical Altimetry Application",failed:false,
+q:"In the CLIMB, when you pass the TRANSITION ALTITUDE, what pressure do you set on the altimeter subscale?",
+opts:["QNH — the local sea level pressure","QFE — the aerodrome pressure","1013.2 hPa — standard pressure","QNE — the pressure altitude"],
+ans:2,
+why:"When climbing through the Transition Altitude, you set 1013.2 hPa (Standard Pressure) on the altimeter. From this point upwards you fly FLIGHT LEVELS. This ensures all aircraft above the transition altitude use the same pressure datum, allowing safe standardised vertical separation between flights.",
+wrong:[["QNH","QNH is what you had set BEFORE the transition altitude — you switch AWAY from QNH at the TA."],["QFE","QFE is for circuit flying at specific aerodromes — never used at the transition altitude."],["QNE","QNE is not a setting — it is the value displayed on the altimeter when 1013.2 hPa is set."]]},
+
+// TOPIC 2.4 Transition Altitude — YOU SCORED 0% — FAILED
+{topic:"2.4 Transition Altitude",failed:true,
+q:"What is the TRANSITION ALTITUDE at Heilbron (elevation 5 200 ft, 40 Nm south of FAVV)?",
+opts:["7 200 feet","8 000 feet","8 200 feet","9 000 feet"],
+ans:3,
+why:"In the Vaal Triangle area (which includes Heilbron), the published Transition Altitude is 9 000 ft. The SACAA calculation starts at aerodrome elevation + 3 000 ft minimum, but rounds upward to account for the highest terrain within 25 NM and the complex controlled airspace near FAVV (Vereeniging). Always verify in the current South African AIP.",
+wrong:[["7 200 feet","Too low — 5200 + 2000 is not the correct formula."],["8 000 feet","Does not adequately account for the terrain and airspace requirements in the Vaal Triangle area."],["8 200 feet","While 5200 + 3000 = 8200 arithmetically, the published TA for this area is rounded up to 9 000 ft for safety."]]},
+
+// TOPIC 2.5 Transition Level — YOU SCORED 0% — FAILED
+{topic:"2.5 Transition Level",failed:true,
+q:"What is the TRANSITION LEVEL at Vanderbijlpark (elevation 4 850 ft, 13 Nm SW of FAVV)?",
+opts:["FL 075","FL 080","FL 078","FL 090"],
+ans:3,
+why:"FL 090 is the published Transition Level for the Vaal Triangle area. The Transition Level must be at least 1 000 ft above the Transition Altitude (9 000 ft) to maintain the minimum Transition Layer depth, making FL 090 the lowest available Flight Level that satisfies this requirement. Always verify the current South African AIP.",
+wrong:[["FL 075","Below the Transition Altitude — cannot be used as the Transition Level."],["FL 080","Only 1 000 ft above the TA of 9 000 ft — technically minimum, but the published TL for this area is FL 090."],["FL 078","Not a standard Flight Level. FLs are in 500 ft increments (FL 075, FL 080, FL 085, FL 090). FL 078 does not exist."]]},
+
+// TOPIC 3.1 Applicability — YOU SCORED 100%
+{topic:"3.1 Flight Plan Applicability",failed:false,
+q:"When MUST a flight plan be filed in South Africa?",
+opts:["Only for international flights","Only for flights in controlled airspace","For international flights, flights in controlled/advisory airspace, and flights requiring SAR alerting","Only when flying at night"],
+ans:2,
+why:"A flight plan is required in South Africa for: (1) all international and public transport flights, (2) flights conducted in controlled and advisory airspace (with certain exceptions), and (3) any flight for which SAR (Search and Rescue) alerting action may be required. All three conditions apply simultaneously.",
+wrong:[["Only international","True but incomplete — domestic flights in controlled airspace also require flight plans."],["Only controlled airspace","Also incomplete — international and SAR-requiring flights also mandate flight plans."],["Only night flying","Night flying restrictions exist, but the flight plan requirement is not limited to night operations."]]},
+
+// TOPIC 3.6 Completion of Flight — YOU SCORED 100%
+{topic:"3.6 Completion of Flight",failed:false,
+q:"After landing at a destination WITH ATC/AFIS, how do you close your flight plan?",
+opts:["Phone the departure aerodrome","The ATC/AFIS at the destination will close it automatically on your behalf","You must file a new flight plan","Send an email to SACAA within 24 hours"],
+ans:1,
+why:"When landing at an aerodrome with ATC or AFIS, those units automatically close your flight plan on arrival. You do not need to take any additional action. The ATC/AFIS reports your arrival to the relevant ATS authority, closing the flight plan and cancelling any SAR trigger.",
+wrong:[["Phone departure aerodrome","Not required when landing at an airfield with ATC/AFIS — they handle it."],["File a new flight plan","A new flight plan is for a new intended flight — not a closure procedure."],["Email SACAA in 24 hours","Not the correct procedure — ATC/AFIS handles this in real time upon arrival."]]},
+
+// TOPIC 3.7 Closing of Flight Plan — YOU SCORED 0% — FAILED
+{topic:"3.7 Closing of Flight Plan (No ATC)",failed:true,
+q:"You land at a destination with NO ATC or AFIS. How do you close your flight plan?",
+opts:["It closes automatically after 30 minutes","Contact the ATSU specified in your SAR field by the time you stated, to confirm safe arrival","Leave it — someone will notice you arrived","Phone SACAA headquarters in Midrand"],
+ans:1,
+why:"When landing at an uncontrolled destination, YOU are responsible for closing your flight plan. You must contact the ATSU specified in the SAR field of your flight plan BY the time you stated. If you fail to do this by that time, the ATSU will initiate SAR procedures. This is critical — failing to close your flight plan can trigger an unnecessary and expensive SAR operation.",
+wrong:[["Closes after 30 minutes","Incorrect — there is no automatic timeout. SAR will be activated if you don't close it by your stated time."],["Leave it — someone will notice","Dangerous — if you don't close it, SAR will be activated, wasting resources and potentially involving SAPS."],["Phone SACAA headquarters","Not the correct procedure — you contact the ATSU you named in your SAR field."]]},
+
+// TOPIC 3.8 Search and Rescue — YOU SCORED 0% — FAILED
+{topic:"3.8 Search and Rescue Phases",failed:true,
+q:"When you declare a MAYDAY, which SAR phase does ATC immediately activate?",
+opts:["INCERFA — Uncertainty Phase","ALERFA — Alert Phase","DETRESFA — Distress Phase","NOTAMFA — Information Phase"],
+ans:2,
+why:"A MAYDAY declaration immediately activates DETRESFA (Distress Phase) — the highest level of SAR alerting, indicating grave and imminent danger requiring immediate assistance. ATC must immediately notify the Rescue Coordination Centre (RCC). The three phases in ascending severity: INCERFA (aircraft overdue/uncertain) → ALERFA (alert, e.g. PAN PAN declared) → DETRESFA (distress, MAYDAY declared).",
+wrong:[["INCERFA","Uncertainty Phase — lowest level. Activated when an aircraft is merely overdue or contact is briefly lost. A MAYDAY bypasses this entirely."],["ALERFA","Alert Phase — activated by a PAN PAN urgency call or an aircraft significantly overdue. A MAYDAY goes straight to DETRESFA."],["NOTAMFA","This does not exist as a SAR phase. The three phases are INCERFA, ALERFA and DETRESFA."]]},
+
+// TOPIC 4.2 VHF Frequency Bands — YOU SCORED 100%
+{topic:"4.2 VHF Frequency Bands",failed:false,
+q:"What is the VHF frequency band used for aeronautical communications in South Africa?",
+opts:["88–108 MHz (FM broadcast band)","108–118 MHz (navigation only)","118–136 MHz (aeronautical mobile service)","136–174 MHz (land mobile)"],
+ans:2,
+why:"The aeronautical VHF communication band is 118–136 MHz. This is the internationally agreed frequency range for air-to-ground and air-to-air voice communications. The emergency frequency 121.5 MHz and the South African TIBA frequency 126.7 MHz both fall within this band.",
+wrong:[["88–108 MHz","This is the commercial FM broadcast band — not used for aviation communications."],["108–118 MHz","This band is used for navigation aids (VOR, ILS localiser) — not voice communications."],["136–174 MHz","Land mobile service — not the aeronautical VHF communication band."]]},
+
+// TOPIC 6.1 Phonetic Alphabet — YOU SCORED 100%
+{topic:"6.1 Phonetic Alphabet",failed:false,
+q:"What is the correct ICAO phonetic pronunciation for the letters 'R', 'P', and 'A'?",
+opts:["Roger, Peter, Alpha","Romeo, Papa, Alpha","Roger, Papa, Alfa","Romeo, Papa, Alfa"],
+ans:3,
+why:"The correct ICAO phonetic alphabet: R = ROMEO, P = PAPA, A = ALFA (NOT 'Alpha' — the ICAO spelling is specifically 'ALFA'). This is a common exam trap — 'ALFA' not 'ALPHA', and 'JULIETT' not 'JULIET'.",
+wrong:[["Roger, Peter, Alpha","'Roger' means 'received' — it is not a letter identifier. 'Peter' is not ICAO phonetic. 'Alpha' is the wrong spelling."],["Romeo, Papa, Alpha","Close but 'Alpha' is incorrect — the ICAO standard spelling is 'ALFA'."],["Roger, Papa, Alfa","'Roger' is not the phonetic for 'R' — ROMEO is correct."]]},
+
+// TOPIC 6.5 Mandatory Readback — YOU SCORED 100%
+{topic:"6.5 Mandatory Readback",failed:false,
+q:"Which of the following items MUST be read back to ATC when received?",
+opts:["Runway in use, QNH, and frequency changes only","All ATC clearances and instructions including level instructions, heading instructions, speed instructions, runway in use, and altimeter settings","Only landing clearances","Only instructions given by radar controllers"],
+ans:1,
+why:"The mandatory readback items per ICAO and SACAA include ALL ATC clearances and instructions: level instructions, heading instructions, speed instructions, frequency changes, transponder codes, runway in use, approach clearances, and altimeter settings. The purpose is to allow ATC to detect any error in the pilot's understanding before it becomes a hazard.",
+wrong:[["Runway, QNH and frequency only","These are included but the list is much wider — ALL ATC clearances and instructions require readback."],["Only landing clearances","Far too narrow — mandatory readback covers all instructions and clearances."],["Only radar controller instructions","Mandatory readback applies to all ATC clearances regardless of whether radar is used."]]},
+
+// TOPIC 6.6 Categories of Messages — YOU SCORED 0% — FAILED
+{topic:"6.6 Categories of Messages",failed:true,
+q:"In which ORDER of priority must radio messages be handled?",
+opts:[
+  "Flight safety, Meteorological, Flight regularity, Distress and urgency",
+  "Distress and urgency, Flight safety, Meteorological, Flight regularity (position reports etc.)",
+  "Flight regularity, Meteorological, Flight safety, Distress",
+  "All messages have equal priority"
+],
+ans:1,
+why:"The ICAO priority order for radio messages is: (1) DISTRESS and URGENCY messages (highest — Mayday/Pan Pan), (2) Flight safety messages (e.g. collision warnings, runway incursions), (3) Meteorological messages (SIGMET, weather warnings), (4) Flight regularity messages (position reports, estimated times, routine information) — lowest priority. Distress always takes absolute priority over everything.",
+wrong:[["Flight safety first","Distress and urgency messages must ALWAYS take priority — even over flight safety messages."],["Flight regularity first","Flight regularity is the LOWEST priority — routine position reports always yield to emergencies and safety messages."],["All equal","Completely incorrect — ICAO establishes a strict priority hierarchy for radio communications."]]},
+
+// TOPIC 6.7 Time — YOU SCORED 100%
+{topic:"6.7 Time in Aviation",failed:false,
+q:"What time system is used in all aviation radio communications and flight plans in South Africa?",
+opts:["South African Standard Time (SAST) — UTC+2","Greenwich Mean Time (GMT)","UTC (Coordinated Universal Time) — also called Zulu time","Local summer time wherever applicable"],
+ans:2,
+why:"All aviation radio communications, flight plans, METARs, NOTAMs and ATC instructions worldwide use UTC (Coordinated Universal Time), also referred to as 'Zulu time' or 'Z'. In South Africa (UTC+2), this means if your local time is 10:00 SAST, your UTC time is 08:00Z. Always state times in UTC on the radio.",
+wrong:[["SAST (UTC+2)","Local South African time is NOT used in aviation radio communication — UTC is mandatory to avoid confusion across time zones."],["GMT","GMT is functionally equivalent to UTC for aviation purposes and is acceptable, but UTC is the formal aviation standard."],["Local summer time","Summer time changes do NOT apply to UTC — UTC never observes daylight saving time."]]},
+
+// TOPIC 7.5 Arrival and Traffic Procedures — YOU SCORED 0% — FAILED
+{topic:"7.5 Arrival and Traffic Procedures",failed:true,
+q:"When joining an aerodrome circuit at an AFIS aerodrome (no ATC), what is the correct radio call format?",
+opts:[
+  "Just listen and join without calling",
+  "[Aerodrome] INFORMATION, [Callsign], [Aircraft type], [Position], [Altitude], [Intentions], request joining information",
+  "[Aerodrome] TOWER, [Callsign], request landing",
+  "[Aerodrome] APPROACH, [Callsign], request circuit joining"
+],
+ans:1,
+why:"At an AFIS aerodrome, you call '[Aerodrome] INFORMATION' (not 'Tower' — there is no ATC). You state your callsign, aircraft type, position, altitude and intentions, and request joining information. AFIS will provide information (runway in use, traffic, weather) but will NOT give instructions — the pilot remains responsible for separation.",
+wrong:[["Just listen and join","At an AFIS aerodrome, you must still make radio calls to provide traffic information to other aircraft."],["[Aerodrome] TOWER","'Tower' implies ATC exists. AFIS aerodromes do not have a tower — you call 'INFORMATION'."],["[Aerodrome] APPROACH","'Approach' is an ATC facility for instrument approaches — not used at AFIS aerodromes."]]},
+
+// TOPIC 8.1 Initial Actions — YOU SCORED 100%
+{topic:"8.1 Initial Radio Actions",failed:false,
+q:"When doing a pre-flight radio check, what is the correct phrase to use?",
+opts:["'Signal check, how do you read?'","'Radio check'","'How do you read this transmission?'","'Pre-flight check, confirm signal strength'"],
+ans:1,
+why:"The correct ICAO standard phrase is simply 'Radio Check.' You transmit: '[Station callsign], [your callsign], Radio Check.' The receiving station responds with your readability on the 1–5 scale (1=Unreadable, 2=Readable now and then, 3=Readable with difficulty, 4=Readable, 5=Perfectly readable).",
+wrong:[["Signal check","Not a recognised ICAO/SACAA standard RT phrase."],["How do you read this transmission","Conveys the intent but is non-standard phraseology — 'Radio Check' is the only formally correct ICAO term."],["Pre-flight check, confirm signal strength","Describes the purpose but is not correct ICAO RT phraseology."]]},
+
+// TOPIC 9 Distress and Urgency — YOU SCORED 100%
+{topic:"9. Distress and Urgency Signals",failed:false,
+q:"What is the difference between a MAYDAY call and a PAN PAN call?",
+opts:[
+  "MAYDAY is for aircraft, PAN PAN is for ships only",
+  "MAYDAY = grave and imminent danger requiring immediate assistance; PAN PAN = urgent situation, serious but not immediately life-threatening",
+  "Both mean the same thing — grave danger",
+  "MAYDAY is used in controlled airspace; PAN PAN in uncontrolled"
+],
+ans:1,
+why:"MAYDAY (spoken three times) = DISTRESS — the aircraft is in grave and imminent danger and requires IMMEDIATE assistance (e.g. engine failure, fire, medical emergency with pilot incapacitation). PAN PAN (spoken three times) = URGENCY — there is a serious situation that needs attention but is not immediately life-threatening (e.g. medical emergency with passenger, fuel concern, icing). Both use 121.5 MHz if no other frequency is more appropriate.",
+wrong:[["MAYDAY for aircraft, PAN PAN for ships","Both MAYDAY and PAN PAN apply to aircraft — PAN PAN is not limited to maritime use."],["Both mean the same thing","They are distinct — MAYDAY is grave and imminent danger; PAN PAN is serious but not immediately life-threatening."],["Based on airspace class","Neither call is restricted by airspace class — both can be used anywhere."]]},
+
+// TOPIC 9.1 MAYDAY Calls — YOU SCORED 100%
+{topic:"9.1 MAYDAY Procedure",failed:false,
+q:"How do you CANCEL a MAYDAY after the situation has been resolved?",
+opts:[
+  "Leave it — it cancels automatically after 2 hours",
+  "Telephone the nearest police station",
+  "Transmit 'CANCEL MAYDAY' with the reason on the same frequency",
+  "File a report with SACAA within 7 days"
+],
+ans:2,
+why:"A MAYDAY MUST be formally cancelled by radio using the words 'CANCEL MAYDAY' followed by the reason (e.g. 'engine restarted, proceeding normally'). This is transmitted on the same frequency as the original MAYDAY to inform all listening stations and ATC that the emergency is over. Failing to cancel will keep SAR resources committed.",
+wrong:[["Cancels automatically after 2 hours","A MAYDAY triggers real SAR resources — it MUST be formally cancelled by radio, not left."],["Telephone police","Incorrect procedure — the cancellation must be a radio transmission on the MAYDAY frequency."],["File a report within 7 days","A post-incident report may be required, but the immediate cancellation must happen by radio at the time."]]},
+
+// TOPIC 9.2 PAN PAN Calls — YOU SCORED 100%
+{topic:"9.2 PAN PAN Procedure",failed:false,
+q:"On which frequency should a MAYDAY or PAN PAN be initially transmitted?",
+opts:[
+  "126.7 MHz — the South African common traffic frequency",
+  "The frequency currently in use, or 121.5 MHz if no other frequency is available",
+  "121.5 MHz always — no exceptions",
+  "Only on a designated emergency frequency assigned by ATC"
+],
+ans:1,
+why:"The ICAO procedure is to declare MAYDAY or PAN PAN on the FREQUENCY CURRENTLY IN USE first — ATC already knows your situation and can coordinate assistance immediately. If you cannot reach anyone on the current frequency, 121.5 MHz (the international emergency frequency) should then be used. 121.5 MHz is continuously guarded by most ATC facilities and military.",
+wrong:[["126.7 MHz","This is the South African TIBA/common traffic frequency for uncontrolled airspace — not the primary emergency frequency."],["121.5 MHz always — no exceptions","ICAO states you should use your current frequency first, then 121.5 MHz if needed."],["ATC-assigned frequency only","You do not wait for ATC to assign a frequency in an emergency — transmit immediately on current or 121.5 MHz."]]}
+];
+
+// =====================================================================
+// SHORT ANSWER REFERENCE
+// =====================================================================
+var SA=[
+{q:"Give the phonetic alphabet and all numeral pronunciations.",a:`<div class="ans-lbl">Answer — ICAO Phonetic Alphabet & Numerals</div>
+<div class="pg"><div class="pi"><span>A</span> ALFA</div><div class="pi"><span>B</span> BRAVO</div><div class="pi"><span>C</span> CHARLIE</div><div class="pi"><span>D</span> DELTA</div><div class="pi"><span>E</span> ECHO</div><div class="pi"><span>F</span> FOXTROT</div><div class="pi"><span>G</span> GOLF</div><div class="pi"><span>H</span> HOTEL</div><div class="pi"><span>I</span> INDIA</div><div class="pi"><span>J</span> JULIETT</div><div class="pi"><span>K</span> KILO</div><div class="pi"><span>L</span> LIMA</div><div class="pi"><span>M</span> MIKE</div><div class="pi"><span>N</span> NOVEMBER</div><div class="pi"><span>O</span> OSCAR</div><div class="pi"><span>P</span> PAPA</div><div class="pi"><span>Q</span> QUEBEC</div><div class="pi"><span>R</span> ROMEO</div><div class="pi"><span>S</span> SIERRA</div><div class="pi"><span>T</span> TANGO</div><div class="pi"><span>U</span> UNIFORM</div><div class="pi"><span>V</span> VICTOR</div><div class="pi"><span>W</span> WHISKEY</div><div class="pi"><span>X</span> X-RAY</div><div class="pi"><span>Y</span> YANKEE</div><div class="pi"><span>Z</span> ZULU</div></div>
+<p style="margin-top:10px;font-weight:700;font-size:12px;">Numerals:</p>
+<div class="pg" style="margin-top:5px;"><div class="pi"><span>0</span> ZE-RO</div><div class="pi"><span>1</span> WUN</div><div class="pi"><span>2</span> TOO</div><div class="pi"><span>3</span> TREE</div><div class="pi"><span>4</span> FOW-ER</div><div class="pi"><span>5</span> FIFE</div><div class="pi"><span>6</span> SIX</div><div class="pi"><span>7</span> SEV-EN</div><div class="pi"><span>8</span> AIT</div><div class="pi"><span>9</span> NIN-ER</div></div>
+<p style="margin-top:7px;font-size:11.5px;color:#666;">⚠️ EXAM TRAP: It is ALFA not ALPHA — JULIETT has double T — FIFE not FIVE — TREE not THREE</p>`},
+{q:"SAR phases: What triggers INCERFA, ALERFA and DETRESFA? (You scored 0% on this topic)",a:`<div class="ans-lbl">Answer — SAR Phases (CRITICAL — You failed this topic)</div>
+<table><tr><th>Phase</th><th>Trigger</th><th>Action</th></tr>
+<tr><td><b>INCERFA</b><br>(Uncertainty)</td><td>Aircraft overdue or no communication for defined period. No immediate danger known.</td><td>ATC attempts contact, monitors, gathers info.</td></tr>
+<tr><td><b>ALERFA</b><br>(Alert)</td><td>PAN PAN declared, or continued uncertainty after INCERFA, or aircraft has declared emergency but situation not yet critical.</td><td>ATC alerts RCC (Rescue Coordination Centre), heightened monitoring.</td></tr>
+<tr><td><b>DETRESFA</b><br>(Distress)</td><td>MAYDAY declared — grave and imminent danger. Or aircraft confirmed missing/crashed.</td><td>Full SAR activated immediately. RCC launches rescue assets.</td></tr></table>
+<p style="margin-top:8px;background:#fee2e2;border:1px solid #fca5a5;border-radius:4px;padding:8px;font-size:12.5px;"><b>Memory trick:</b> I-A-D = In order of severity: Incerfa → Alerfa → Detresfa. MAYDAY = DETRESFA always.</p>`},
+{q:"Q-codes: QNH, QFE, QNE, QDM — meanings and what the altimeter shows",a:`<div class="ans-lbl">Answer — Q-Codes</div>
+<table><tr><th>Code</th><th>Meaning</th><th>Altimeter reads</th></tr>
+<tr><td><b>QNH</b></td><td>MSL pressure adjusted for temperature. Set on subscale.</td><td>ALTITUDE above MSL</td></tr>
+<tr><td><b>QFE</b></td><td>Aerodrome surface pressure. Set on subscale.</td><td>HEIGHT above aerodrome (zero on ground)</td></tr>
+<tr><td><b>QNE</b></td><td>NOT a setting — the VALUE shown when 1013.2 hPa is set. Pressure altitude.</td><td>FLIGHT LEVELS</td></tr>
+<tr><td><b>QDM</b></td><td>Magnetic heading to fly (zero wind) to reach a VDF station.</td><td>N/A — it is a heading not a pressure</td></tr></table>`},
+{q:"Closing a flight plan at uncontrolled destination — procedure (You scored 0% on this topic)",a:`<div class="ans-lbl">Answer — Closing Flight Plan No ATC (CRITICAL — You failed this topic)</div>
+<p>When you file a flight plan to a destination with no ATC or AFIS, the SAR field must contain:</p>
+<p style="background:#e8edf8;padding:9px;border-radius:4px;margin-top:6px;font-weight:600;">SAR [ATSU name] / [HHmm UTC by which you will confirm arrival]</p>
+<p style="margin-top:8px;"><b>On arrival you MUST:</b></p>
+<p>Contact the named ATSU <b>before</b> the stated time to confirm safe arrival. If you do not — SAR is activated. You can do this by radio or telephone. If by phone, ensure you have the number before departure.</p>
+<p style="margin-top:8px;background:#fee2e2;border:1px solid #fca5a5;border-radius:4px;padding:8px;font-size:12.5px;"><b>Warning:</b> Forgetting to close your flight plan can trigger a full SAR operation — involving SAPS, aircraft, and significant cost. This is a criminal offence under the Civil Aviation Act.</p>`},
+{q:"Key South African frequencies to memorise",a:`<div class="ans-lbl">Answer — Critical Frequencies</div>
+<table><tr><th>Usage</th><th>Frequency</th></tr>
+<tr><td><b>International Emergency ⭐</b></td><td>121.5 MHz</td></tr>
+<tr><td><b>SA TIBA / Outside controlled airspace ⭐</b></td><td>126.7 MHz</td></tr>
+<tr><td>JHB Special Rules South</td><td>119.1 MHz</td></tr>
+<tr><td>JHB Special Rules West</td><td>118.9 MHz</td></tr>
+<tr><td>JHB Special Rules East</td><td>125.35 MHz</td></tr>
+<tr><td>JHB Information South (FIS SE & SW)</td><td>124.15 MHz</td></tr>
+<tr><td>VOR GAV (Gatsrand)</td><td>112.5 MHz</td></tr>
+<tr><td>NDB NMT</td><td>278 kHz</td></tr></table>
+<p style="margin-top:7px;font-size:11.5px;color:#666;">⭐ = Must know by heart for exam. Always verify current values in AIP South Africa.</p>`}
+];
+
+// =====================================================================
+// RENDER STUDY QUESTIONS
+// =====================================================================
+var revealed=0;
+var sel={};
+
+function renderMC(){
+  var c=document.getElementById('mc');
+  Q.forEach(function(q,i){
+    var f=q.failed;
+    var opts=q.opts.map(function(o,j){
+      return '<div class="opt" id="so'+i+'x'+j+'" onclick="pick('+i+','+j+')">'
+        +'<span class="ol">'+'ABCD'[j]+'.</span>'
+        +'<span class="ot">'+o+'</span></div>';
+    }).join('');
+    var wrongs=q.wrong.map(function(w){
+      return '<div class="wr-row"><div class="wrl">'+w[0]+':</div><div class="wrt">'+w[1]+'</div></div>';
+    }).join('');
+    var card='<div class="card" id="qc'+i+'">'
+      +'<div class="card-hdr">'
+      +'<div class="qnum">Q'+(i+1)+'</div>'
+      +(f?'<div class="badge-fail">FAILED TOPIC</div>':'')
+      +'<div class="qtxt">'+q.q+'</div>'
+      +'</div>'
+      +'<div style="padding:0 12px 5px;font-size:10.5px;color:#888;font-style:italic;">Topic: '+q.topic+'</div>'
+      +'<div class="opts">'+opts+'</div>'
+      +'<div class="rev-row">'
+      +'<button class="rev-btn" id="rb'+i+'" onclick="reveal('+i+')" disabled>Reveal Answer</button>'
+      +'<span class="hint" id="ht'+i+'">← Tap an answer first</span>'
+      +'</div>'
+      +'<div class="callout" id="ca'+i+'"></div>'
+      +'<div class="exp" id="ex'+i+'">'
+      +'<div class="exp-ok"><div class="ck">✓</div><div><div class="ck-lbl">Correct: '+'ABCD'[q.ans]+'. '+q.opts[q.ans]+'</div><div class="ck-body">'+q.why+'</div></div></div>'
+      +'<div class="exp-wr"><div class="wr-lbl">Why the other options are wrong:</div>'+wrongs+'</div>'
+      +'</div>'
+      +'</div>';
+    c.innerHTML+=card;
+  });
+}
+
+function pick(qi,oi){
+  var ex=document.getElementById('ex'+qi);
+  if(ex.classList.contains('show'))return;
+  for(var j=0;j<4;j++){
+    var e=document.getElementById('so'+qi+'x'+j);
+    if(e){e.className='opt'+(j===oi?' sel':'');}
+  }
+  sel[qi]=oi;
+  document.getElementById('rb'+qi).disabled=false;
+  document.getElementById('ht'+qi).style.display='none';
+}
+
+function reveal(i){
+  var q=Q[i];var ch=sel[i];
+  for(var j=0;j<4;j++){
+    var e=document.getElementById('so'+i+'x'+j);
+    if(!e)continue;
+    e.className='opt off'+(j===q.ans?' ok':(j===ch&&ch!==q.ans?' bad':' dim'));
+  }
+  var ca=document.getElementById('ca'+i);
+  ca.className='callout show '+(ch===q.ans?'right':'wrong');
+  ca.textContent=ch===q.ans
+    ?'✓ You chose '+'ABCD'[ch]+'. '+q.opts[ch]+' — Correct!'
+    :'✗ You chose '+'ABCD'[ch]+'. '+q.opts[ch]+' — Incorrect';
+  document.getElementById('ex'+i).classList.add('show');
+  var rb=document.getElementById('rb'+i);
+  rb.disabled=true;rb.textContent='Answered';rb.className='rev-btn done';
+  revealed++;
+  var pct=Math.round((revealed/Q.length)*100);
+  document.getElementById('pg').style.width=pct+'%';
+  document.getElementById('pl').textContent=revealed+' / '+Q.length+' answered';
+}
+
+function renderSA(){
+  var c=document.getElementById('sa');
+  SA.forEach(function(s,i){
+    c.innerHTML+='<div class="card">'
+      +'<div class="card-hdr"><div class="qnum">REF '+(i+1)+'</div><div class="qtxt">'+s.q+'</div></div>'
+      +'<div class="rev-row"><button class="rev-btn" id="srb'+i+'" onclick="revSA('+i+',this)">Reveal Answer</button></div>'
+      +'<div class="sa-ans" id="saa'+i+'">'+s.a+'</div>'
+      +'</div>';
+  });
+}
+
+function revSA(i,btn){
+  document.getElementById('saa'+i).classList.add('show');
+  btn.disabled=true;btn.textContent='Answer shown';btn.className='rev-btn done';
+}
+
+// =====================================================================
+// MOCK TEST
+// =====================================================================
+var mData=[],mAns={},mOn=false;
+
+function startMock(){
+  mOn=true;mAns={};
+  document.getElementById('mstrt').style.display='none';
+  document.getElementById('mresult').style.display='none';
+  document.getElementById('mbody').style.display='block';
+  mData=Q.slice().sort(function(){return Math.random()-.5;});
+  var w=document.getElementById('mqs');w.innerHTML='';
+  mData.forEach(function(q,i){
+    var opts=q.opts.map(function(o,j){
+      return '<div class="mo" id="mq'+i+'o'+j+'" onclick="mpick('+i+','+j+')">'
+        +'<span class="ol">'+'ABCD'[j]+'.</span><span>'+o+'</span></div>';
+    }).join('');
+    w.innerHTML+='<div class="mq">'
+      +'<div class="mq-hdr"><div class="qnum">'+(i+1)+'</div><div class="mq-txt">'+q.q+'</div></div>'
+      +'<div class="mopts">'+opts+'</div>'
+      +'</div>';
+  });
+  updM();
+}
+
+function mpick(qi,oi){
+  for(var j=0;j<4;j++){
+    var e=document.getElementById('mq'+qi+'o'+j);
+    if(e)e.className='mo'+(j===oi?' sel':'');
+  }
+  mAns[qi]=oi;updM();
+}
+
+function updM(){
+  var tot=mData.length,ans=Object.keys(mAns).length,pct=Math.round(ans/tot*100);
+  document.getElementById('mpg').style.width=pct+'%';
+  var b=document.getElementById('msub');
+  b.disabled=(ans<tot);
+  b.textContent=ans<tot?'Submit Exam ('+ans+' / '+tot+' answered)':'Submit Exam — All '+tot+' answered ✓';
+}
+
+function submitMock(){
+  var ok=0,res=[];
+  mData.forEach(function(q,i){
+    var ch=mAns[i],isOk=(ch===q.ans);
+    if(isOk)ok++;
+    for(var j=0;j<4;j++){
+      var e=document.getElementById('mq'+i+'o'+j);
+      if(!e)continue;
+      e.className='mo off'+(j===q.ans?' mok':(j===ch&&!isOk?' mbad':''));
+    }
+    res.push({n:i+1,q:q.q,ch:ch,chl:'ABCD'[ch],cht:q.opts[ch],ans:q.ans,ansl:'ABCD'[q.ans],anst:q.opts[q.ans],ok:isOk,topic:q.topic,failed:q.failed});
+  });
+  document.getElementById('msub').style.display='none';
+  var tot=mData.length,pct=Math.round(ok/tot*100),pass=pct>=75;
+  var mr=document.getElementById('mresult');mr.style.display='block';
+  var rh=document.getElementById('rh');rh.className='rh '+(pass?'pass':'fail');
+  document.getElementById('rpct').textContent=pct+'%';
+  document.getElementById('rverd').textContent=pass?'✓ PASSED':'✗ FAILED';
+  document.getElementById('rdet').textContent=ok+' correct out of '+tot+'. Need '+Math.ceil(tot*.75)+' to pass (75%).';
+  var ri=document.getElementById('ritems');
+  ri.innerHTML=res.map(function(r){
+    return '<div class="ri">'
+      +'<div class="ri-ic">'+(r.ok?'✅':'❌')+'</div>'
+      +'<div class="ri-b">'
+      +'<div class="ri-q">Q'+r.n+' ('+r.topic+'): '+r.q.substring(0,55)+(r.q.length>55?'...':'')+'</div>'
+      +(r.ok
+        ?'<div class="ri-ok">'+r.ansl+'. '+r.anst+'</div>'
+        :'<div class="ri-ch">You: '+r.chl+'. '+r.cht+'</div><div class="ri-ok">Correct: '+r.ansl+'. '+r.anst+'</div>'
+      )+'</div></div>';
+  }).join('');
+  mr.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function retryMock(){
+  mOn=false;
+  document.getElementById('mbody').style.display='none';
+  document.getElementById('mresult').style.display='none';
+  var s=document.getElementById('msub');s.style.display='';s.disabled=true;s.textContent='Submit Exam (0 / 25 answered)';
+  document.getElementById('mstrt').style.display='block';
+}
+
+// INIT
+renderMC();
+renderSA();
+</script>
+</body>
+</html>
